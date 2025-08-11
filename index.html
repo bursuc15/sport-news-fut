@@ -1,40 +1,25 @@
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-    <meta charset="UTF-8" />
-    <title>Știri Sport - Fotbal</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 1rem; background: #f9f9f9; }
-        h1 { text-align: center; }
-        ul { list-style-type: none; padding: 0; }
-        li { margin-bottom: 1rem; }
-        a { text-decoration: none; color: #0056b3; }
-        a:hover { text-decoration: underline; }
-    </style>
-</head>
-<body>
-    <h1>Știri Sport - Fotbal</h1>
-    <ul id="news-list">Se încarcă știrile...</ul>
-
-    <script>
-        fetch('news.json')
-        .then(response => response.json())
-        .then(data => {
-            const list = document.getElementById('news-list');
-            list.innerHTML = "";
-            data.forEach(item => {
-                const li = document.createElement('li');
-                const a = document.createElement('a');
-                a.href = item.link;
-                a.target = "_blank";
-                a.textContent = item.title;
-                li.appendChild(a);
-                list.appendChild(li);
-            });
-        })
-        .catch(() => {
-            document.getElementById('news-list').textContent = "Nu s-au putut încărca știrile.";
+<script>
+    fetch('news.json')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Nu s-au putut încărca știrile.");
+        }
+        return response.json();
+    })
+    .then(data => {
+        const list = document.getElementById('news-list');
+        list.innerHTML = "";
+        data.forEach(item => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = item.link;
+            a.target = "_blank";
+            a.textContent = item.title;
+            li.appendChild(a);
+            list.appendChild(li);
         });
-    </script>
-</body>
-</html>
+    })
+    .catch(() => {
+        document.getElementById('news-list').textContent = "Nu s-au încărcat știrile.";
+    });
+</script>
